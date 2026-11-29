@@ -49,15 +49,15 @@ source "$DOTFILES_TOOLS_PREFIX/env.sh"
 mkdir -p "$test_root/project"
 cat > "$test_root/project/mise.toml" <<'PROJECT'
 [tools]
-bun = "1.4.5"
+bun = "1.4.4"
 [env]
 DOTFILES_TEST_PROJECT = "active"
 PROJECT
 mise trust "$test_root/project/mise.toml"
 (
   cd "$test_root/project"
-  mise install bun@1.4.5
-  [[ "$(bun --version)" == 1.4.5 ]]
+  mise install bun@1.4.4
+  [[ "$(bun --version)" == 1.4.4 ]]
   [[ "$(node -p 'process.env.DOTFILES_TEST_PROJECT')" == active ]]
 )
 

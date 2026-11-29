@@ -39,12 +39,6 @@ remains an explicit choice through the full [installer](setup.md).
 Ruff, ty, the Skills CLI, and Herdr. `mise.lock` pins artifacts for all four supported platforms.
 Commit `.mise/locks/` too: it holds locked npm dependency graphs.
 
-Bun uses a pinned canary revision and its versioned platform archives from
-the official npm packages; `bun --revision` verifies the build. Project mise
-configuration can select another Bun version. Updating the canary requires
-updating the revision and all four package URLs together, then regenerating
-the lock and checking each platform artifact against npm's published integrity.
-
 After reviewing a version change in `mise.toml`:
 
 ```bash

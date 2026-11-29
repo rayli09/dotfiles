@@ -14,7 +14,7 @@ tools = manifest["tools"]
 checks = {
     "node": (["node", "--version"], lambda text: text.strip().removeprefix("v")),
     "npm": (["npm", "--version"], str.strip),
-    "http:bun": (["bun", "--revision"], str.strip),
+    "bun": (["bun", "--version"], str.strip),
     "aqua:pnpm/pnpm": (["pnpm", "--version"], str.strip),
     "aqua:astral-sh/uv": (["uv", "--version"], lambda text: text.split()[1]),
     "go": (["go", "version"], lambda text: text.split()[2].removeprefix("go")),
@@ -30,7 +30,7 @@ checks = {
 assert tools.keys() == checks.keys(), "Update executable checks when changing tools"
 for name, (command, parse) in checks.items():
     actual = parse(subprocess.check_output(command, text=True))
-    expected = manifest["vars"]["bun_revision"] if name == "http:bun" else tools[name]
+    expected = tools[name]
     assert actual == expected, f"{name}: expected {expected}, got {actual}"
     print(f"{name} {actual}")
 VERSIONS
