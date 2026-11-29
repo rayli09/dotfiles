@@ -9,11 +9,12 @@ import sys
 import tomllib
 
 with open(sys.argv[1], "rb") as config:
-    tools = tomllib.load(config)["tools"]
+    manifest = tomllib.load(config)
+tools = manifest["tools"]
 checks = {
     "node": (["node", "--version"], lambda text: text.strip().removeprefix("v")),
     "npm": (["npm", "--version"], str.strip),
-    "bun": (["bun", "--version"], str.strip),
+    "http:bun": (["bun", "--revision"], str.strip),
     "aqua:pnpm/pnpm": (["pnpm", "--version"], str.strip),
     "aqua:astral-sh/uv": (["uv", "--version"], lambda text: text.split()[1]),
     "go": (["go", "version"], lambda text: text.split()[2].removeprefix("go")),
@@ -29,7 +30,8 @@ checks = {
 assert tools.keys() == checks.keys(), "Update executable checks when changing tools"
 for name, (command, parse) in checks.items():
     actual = parse(subprocess.check_output(command, text=True))
-    assert actual == tools[name], f"{name}: expected {tools[name]}, got {actual}"
+    expected = manifest["vars"]["bun_revision"] if name == "http:bun" else tools[name]
+    assert actual == expected, f"{name}: expected {expected}, got {actual}"
     print(f"{name} {actual}")
 VERSIONS
 

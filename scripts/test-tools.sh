@@ -34,6 +34,7 @@ for phase in fresh repeat; do
       [[ "$(command -v "$tool")" == "$MISE_DATA_DIR/shims/$tool" ]]
     done
     bash "$1/scripts/check-tools.sh"
+    bunx --version >/dev/null
   ' _ "$repo_root"
   cmp "$repo_root/mise.lock" "$DOTFILES_TOOLS_PREFIX/mise/config/mise.lock"
   diff -r "$repo_root/.mise/locks" "$DOTFILES_TOOLS_PREFIX/mise/config/.mise/locks"
@@ -47,12 +48,16 @@ done
 source "$DOTFILES_TOOLS_PREFIX/env.sh"
 mkdir -p "$test_root/project"
 cat > "$test_root/project/mise.toml" <<'PROJECT'
+[tools]
+bun = "1.4.5"
 [env]
 DOTFILES_TEST_PROJECT = "active"
 PROJECT
 mise trust "$test_root/project/mise.toml"
 (
   cd "$test_root/project"
+  mise install bun@1.4.5
+  [[ "$(bun --version)" == 1.4.5 ]]
   [[ "$(node -p 'process.env.DOTFILES_TEST_PROJECT')" == active ]]
 )
 
