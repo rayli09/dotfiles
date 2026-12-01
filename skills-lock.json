@@ -144,6 +144,13 @@
       "skillPath": "skills/frontend-design/SKILL.md",
       "computedHash": "89496d5dd00f4810205f351759594fc2742bf8eea85a2f2b2d1de59f4bd91576"
     },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "ref": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "13ba4c56ae88bffedaabf34de2123b96a7f03c190e58495de2587ef263ac15ed"
+    },
     "improve-animations": {
       "source": "emilkowalski/skills",
       "ref": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
