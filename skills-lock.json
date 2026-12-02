@@ -146,10 +146,10 @@
     },
     "impeccable": {
       "source": "pbakaus/impeccable",
-      "ref": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "ref": "4832897cc8393c2000e5f0c6d92b85bb1cd7940a",
       "sourceType": "github",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "computedHash": "13ba4c56ae88bffedaabf34de2123b96a7f03c190e58495de2587ef263ac15ed"
+      "computedHash": "a0f969f6f1c182b91a4cb3b58f625632233e02d9fdc035638ef83ba39aa0d285"
     },
     "improve-animations": {
       "source": "emilkowalski/skills",
