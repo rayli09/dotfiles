@@ -144,12 +144,33 @@
       "skillPath": "skills/frontend-design/SKILL.md",
       "computedHash": "89496d5dd00f4810205f351759594fc2742bf8eea85a2f2b2d1de59f4bd91576"
     },
+    "grill-me": {
+      "source": "mattpocock/skills",
+      "ref": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sourceType": "github",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "computedHash": "9cdbb4b8f7a3aeaef82e6230c9e823500d4a8a1214c726cf342cf9829d34fc7d"
+    },
+    "grilling": {
+      "source": "mattpocock/skills",
+      "ref": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sourceType": "github",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "computedHash": "d6b584d4998a7590aca198ba97076fc2a196743625c522c67b5155fff64e4173"
+    },
     "impeccable": {
       "source": "pbakaus/impeccable",
       "ref": "4832897cc8393c2000e5f0c6d92b85bb1cd7940a",
       "sourceType": "github",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
       "computedHash": "a0f969f6f1c182b91a4cb3b58f625632233e02d9fdc035638ef83ba39aa0d285"
+    },
+    "implement-spec": {
+      "source": "mattpocock/skills",
+      "ref": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/implement-spec/SKILL.md",
+      "computedHash": "23cc5ea51a0aa696e07725f02b6e7dbb9c2df420ab6aa8c57afca86fc8b95d6a"
     },
     "improve-animations": {
       "source": "emilkowalski/skills",
@@ -203,6 +224,20 @@
       "skillPath": "skills/remotion-best-practices/SKILL.md",
       "computedHash": "123712a0e955c5778fcf5027540d8f78f9d0f8ab98c6a729009d7d976cda2683"
     },
+    "research": {
+      "source": "mattpocock/skills",
+      "ref": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/research/SKILL.md",
+      "computedHash": "5d85b64ecceed6b3f6d5996dc8af07180be8d1ff11ef3d26eda2acff078fbd39"
+    },
+    "retro": {
+      "source": "mattpocock/skills",
+      "ref": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/retro/SKILL.md",
+      "computedHash": "1884ec8596d306e83c2dbc4fe6e8b5694b123666b8c01f69206eb9332bfc90c7"
+    },
     "review-animations": {
       "source": "emilkowalski/skills",
       "ref": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
@@ -224,12 +259,40 @@
       "skillPath": "skills/seo-audit/SKILL.md",
       "computedHash": "7d51a1c085387974b8c6d86ef28214624d06fa6b7c421dc0d3c117ed953986fb"
     },
+    "setup-matt-pocock-skills": {
+      "source": "mattpocock/skills",
+      "ref": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "computedHash": "0a512749f24036f31513ca494bb39d33582dabcbb76d9fcd79ec7c6e596c744a"
+    },
     "tdd": {
       "source": "mattpocock/skills",
       "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "sourceType": "github",
       "skillPath": "skills/engineering/tdd/SKILL.md",
       "computedHash": "daf55026f456af104a72fa43247f7bcec89e5127316dc5b1b8d675d6a9d8ce94"
+    },
+    "to-spec": {
+      "source": "mattpocock/skills",
+      "ref": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/to-spec/SKILL.md",
+      "computedHash": "3fa1a0695d4ea242fae9e569e4d22aa1788623197abb33bfadafae7315789bbf"
+    },
+    "to-tickets": {
+      "source": "mattpocock/skills",
+      "ref": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/to-tickets/SKILL.md",
+      "computedHash": "9d7607b52196555b015a00f755a81a33aa85e225c755d766e90db7a1aaa605f8"
+    },
+    "triage": {
+      "source": "mattpocock/skills",
+      "ref": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/triage/SKILL.md",
+      "computedHash": "a683e69163e23630f39c05a50fb9d83a3795a6a6fbd317357669e082cd43a158"
     },
     "ui-sdk-expert-review": {
       "source": "vercel-labs/ui",
@@ -258,6 +321,13 @@
       "sourceType": "github",
       "skillPath": ".agents/skills/ui-sdk-write-docs/SKILL.md",
       "computedHash": "ce8f80a981524561d2b41ccf7150ff57dc290e1c4cdd04643b12d5e7c8d104ba"
+    },
+    "wayfinder": {
+      "source": "mattpocock/skills",
+      "ref": "72188b29f453b07d5759c56e303e1542cb1cea92",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/wayfinder/SKILL.md",
+      "computedHash": "b8e76f95c5ecd63002eb627bf4d27c2884f42b0d54cf089088fd8a7a6b76442d"
     },
     "web-perf": {
       "source": "cloudflare/skills",
