@@ -18,11 +18,16 @@ import { fileURLToPath } from "node:url";
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const collection = path.join(root, "agents", "runtime");
 const catalogFile = path.join(root, "skills-lock.json");
+// The Claude app syncs its own skills into ~/.claude/skills/synced, which
+// resolves into this collection. It owns that folder: keep it across installs.
+const appOwned = "synced";
 
 function validate(catalog) {
   if (catalog.version !== 1 || !catalog.skills || Object.keys(catalog.skills).length === 0) {
     throw new Error("Expected a nonempty Skills CLI v1 catalog");
   }
+  if (Object.hasOwn(catalog.skills, appOwned))
+    throw new Error(`The skill name ${appOwned} is reserved for the Claude app`);
   for (const [name, entry] of Object.entries(catalog.skills)) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || !/^[a-f0-9]{64}$/.test(entry.computedHash)) {
       throw new Error(`Invalid skill name or content hash: ${name}`);
@@ -76,7 +81,7 @@ async function folderHash(directory) {
 async function verify(catalog, directory) {
   validate(catalog);
   const expected = Object.keys(catalog.skills).sort();
-  const actual = (await readdir(directory)).sort();
+  const actual = (await readdir(directory)).filter((name) => name !== appOwned).sort();
   if (JSON.stringify(actual) !== JSON.stringify(expected))
     throw new Error("Installed skill inventory differs from the catalog");
   for (const [name, entry] of Object.entries(catalog.skills)) {
@@ -137,10 +142,14 @@ async function install(catalog, approvedBytes) {
       if (error.code !== "ENOENT") throw error;
     }
     try {
+      if (existsSync(path.join(previous, appOwned)))
+        await rename(path.join(previous, appOwned), path.join(candidate, appOwned));
       await rename(candidate, collection);
     } catch (error) {
       if (movedPrevious) {
         try {
+          if (existsSync(path.join(candidate, appOwned)))
+            await rename(path.join(candidate, appOwned), path.join(previous, appOwned));
           await rename(previous, collection);
         } catch (rollbackError) {
           preserveStage = true;

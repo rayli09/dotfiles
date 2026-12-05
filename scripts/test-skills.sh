@@ -98,3 +98,11 @@ bash "$fixture/scripts/install-skills.sh"
 bash "$fixture/scripts/check-skills.sh"
 [[ ! -e "$fixture/agents/runtime/cloudflare" ]]
 printf 'ok   stale generated skills removed after a catalog change\n'
+
+# The Claude app's synced skills survive a reinstall and pass the inventory check.
+mkdir -p "$fixture/agents/runtime/synced/docx"
+printf 'app\n' > "$fixture/agents/runtime/synced/docx/SKILL.md"
+bash "$fixture/scripts/install-skills.sh"
+bash "$fixture/scripts/check-skills.sh"
+grep -qx app "$fixture/agents/runtime/synced/docx/SKILL.md"
+printf 'ok   app-synced skills kept across installs\n'
