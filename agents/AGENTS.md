@@ -33,12 +33,13 @@ Set up every new personal repository or development project for effective agent 
 
 ## Personal Project Development Defaults
 
-For new personal development projects, use these defaults unless the user or project-local guidance specifies otherwise:
+For new personal development projects, use these defaults unless the user or project-local guidance specifies otherwise (see `~/dev/ignition/docs/company-stack-playbook.md` for the full two-tier multi-product playbook):
 
-- Build full-stack applications on Cloudflare infrastructure and use Alchemy (`alchemy.run`) for infrastructure as code.
-- Use TanStack Start and TanStack Router with shadcn/ui.
-- Use Bun as the runtime and package manager, Vite for the build tool, and Oxlint/Oxfmt for linting and formatting.
-- For Python, prefer the Astral toolchain, including `uv`, Ruff, and ty.
+- **Cloudflare-first**: build on Cloudflare primitives (Workers, R2, DO, Workflows, Hyperdrive, Email Service, Workers Builds for CI — do **not** use GitHub Actions workflows) and use Alchemy (`alchemy.run`) for IaC.
+- **Full Effect-TS ecosystem**: prefer Effect-TS (`effect`, `Schema`, `Layer`, `HttpApi`, typed errors) across backend, shared protocols, and Alchemy IaC.
+- **Web & Docs**: default to Solid v2 for web/console and Astro + Nimbus (`@cloudflare/nimbus-docs`) for static docs; reach for React only when an app is very client-heavy.
+- **Toolchain**: Bun as runtime and package manager, Vite for builds, and Oxlint/Oxfmt (plus progressive custom rules in `scripts/oxlint/`) for linting and formatting.
+- **Python**: prefer the Astral toolchain (`uv`, Ruff, and `ty`).
 
 Treat this stack as a living preference rather than a frozen requirement. It may evolve as better tools emerge; follow the latest explicit guidance and do not migrate an established project unless asked.
 
@@ -73,5 +74,5 @@ Guidance is context, and context is paid for on every turn: write only what the 
 ## Governance
 
 - Apply the Agent-Ready Project Standard to every repo before substantive work. Keep project-owned skills in the repo, never in repo-local `.agents/skills`.
-- Improve guidance as you learn: when work exposes a missing convention, a gotcha, or a stale line, propose a minimal `AGENTS.md` diff in that session. Trigger on evidence — a failure the instructions would have prevented, a command that changed, a rule you had to infer — never on a schedule or general tidiness. One meaning per line; prune what the edit supersedes.
+- Improve guidance as you learn (RSI loop): when work exposes a missing convention, a gotcha, or a stale line, propose a minimal `AGENTS.md` diff in that session. When a lesson is cross-project — a proven pattern adapted from a large reference codebase (e.g., OpenCode), a Workers perf win, a reusable custom lint rule, or better tooling — promote it to `~/dev/ignition/docs/company-stack-playbook.md` (and update the defaults above if it changes the baseline). Trigger on concrete evidence, never on a schedule or general tidiness; one meaning per line, and prune what the edit supersedes.
 - Leave guidance changes uncommitted for human review unless the project's own instructions say otherwise; the human approves by committing.
