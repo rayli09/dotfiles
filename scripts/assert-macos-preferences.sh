@@ -135,6 +135,11 @@ check_write() {
       assert_hotkey "$id" "$domain $key $id" "$enabled" "$key_code" "$char_code" "$modifiers"
       checks=$((checks + 1))
       ;;
+    -array)
+      # Only empty arrays are managed (Dock pinned apps/folders); defaults read prints () for one.
+      assert_default "$domain" "$key" "()"
+      checks=$((checks + 1))
+      ;;
     *)
       fail "unhandled defaults write type '$type' in dry-run line: $line"
       ;;

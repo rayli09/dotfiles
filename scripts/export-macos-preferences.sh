@@ -118,6 +118,8 @@ safe_keys=(
   "com.apple.dock mru-spaces"
   "com.apple.dock show-recents"
   "com.apple.dock tilesize"
+  "com.apple.dock persistent-apps"
+  "com.apple.dock persistent-others"
   "com.apple.finder AppleShowAllFiles"
   "com.apple.finder FXEnableExtensionChangeWarning"
   "com.apple.finder FXPreferredViewStyle"
