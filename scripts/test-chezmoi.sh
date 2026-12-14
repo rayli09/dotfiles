@@ -23,7 +23,7 @@ CONFIG
 
   [[ -L "$destination/.agents/skills" ]]
   [[ -f "$destination/.agents/skills/cloudflare/SKILL.md" ]]
-  cmp "$destination/.agents/skills/college-ps/SKILL.md" "$source_path/agents/personal-skills/college-ps/SKILL.md"
+  cmp "$destination/.agents/skills/playwright/SKILL.md" "$source_path/agents/personal-skills/playwright/SKILL.md"
   cmp "$destination/.agents/skills/code-review/SKILL.md" "$source_path/agents/personal-skills/code-review/SKILL.md"
   cmp "$destination/.agents/AGENTS.md" "$source_path/agents/AGENTS.md"
   for path in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md; do
