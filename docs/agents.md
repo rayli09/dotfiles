@@ -31,11 +31,9 @@ credentials, providers, sessions, and MCP settings remain in their own locations
 Use these pointers to pick the narrowest skill for the branch in front of you.
 Upstream descriptions are pinned; this table is the disambiguation layer.
 
-- For Cloudflare CLI or deploy flows, load `wrangler`. For Workers code review or authoring, load `workers-best-practices`. For stateful coordination, load `durable-objects`. For sandboxed execution, load `sandbox-stable`. For page performance, load `web-perf`. Reach for the `cloudflare` umbrella only when the task spans several of these or is platform-level triage.
-- For building web animations, load `animate`. For React Native or Expo motion, load `animate-expo`. For auditing existing motion, load `review-animations` or `improve-animations`. For finding missing motion, load `find-animation-opportunities`. For vague motion wording, load `animation-vocabulary`. For frame drops, load `animation-performance`.
+- For Cloudflare CLI or deploy flows, load `wrangler`. For Workers code review or authoring, load `workers-best-practices`. For stateful coordination, load `durable-objects`. For sandboxed execution, load `sandbox-stable`. Reach for the `cloudflare` umbrella only when the task spans several of these or is platform-level triage.
 - For new visual direction, load `frontend-design`. For consolidated design-engineering philosophy, load `emil-design-eng`.
 - `agents-sdk` in this catalog means Cloudflare Workers agents. For OpenAI Agents SDK or other providers, search upstream instead of loading this skill.
-- Manual-only skills (`pick-ui-library`, `prototype`) run only on explicit invocation, they do not auto-trigger.
 
 ## Orchestration
 
@@ -55,20 +53,13 @@ and is verified on fan-in, not enforced by tooling.
 - **Chief of Staff** (the coordinator): loads no execution skills; owns
   decomposition, delegation, tracking, verification, shared state, and the
   final answer. The only role that talks to the user.
-- **Design engineer**: `emil-design-eng` plus the task-narrow Emil Kowalski
-  skills (`animate`, `animate-expo`, `review-animations`,
-  `improve-animations`, `find-animation-opportunities`,
-  `animation-vocabulary`, `animation-performance`, `apple-design`,
-  `mobile-native`, `write-swift`, `break-ui`, `ask-sonner`; `pick-ui-library`
-  and `prototype` are manual-only), plus `frontend-design` for new visual
+- **Design engineer**: `emil-design-eng`, plus `frontend-design` for new visual
   direction. Owns UI and animation implementation and review.
 - **Implementer**: `tdd`, `codebase-design`, `domain-modeling`, and the
   Cloudflare or project skills the routing above selects. Owns code changes
   inside its briefed files only.
-- **Reviewer**: `code-review` (`review-animations` for motion). Reports
-  findings; edits only when the brief says so.
-- **Researcher**: `find-skills`, `public-market-signal-research`,
-  `positioning`, `seo-audit`, `web-perf`, as the task requires. Owns evidence
+- **Reviewer**: `code-review`. Reports findings; edits only when the brief says so.
+- **Researcher**: `research` or `find-skills`, as the task requires. Owns evidence
   and options, never the decision.
 
 Fan-out and fan-in:
@@ -108,8 +99,8 @@ For example, this selects one skill at a full reviewed commit:
 
 ```bash
 source scripts/tools-env.sh
-skills add 'emilkowalski/skills#2d228630ba1446365f614a108cb8252f1feda202' \
-  --skill animate --agent codex --yes
+skills add 'emilkowalski/skills#64eb3deb9a5fbfa041faf783e0bc3fd635872e9c' \
+  --skill emil-design-eng --agent codex --yes
 git diff -- skills-lock.json
 bash scripts/install-skills.sh
 bash scripts/test-skills.sh
@@ -118,7 +109,7 @@ bash scripts/test-skills.sh
 To refresh a custom skill after editing its source:
 
 ```bash
-skills add ./agents/personal-skills/college-ps --agent codex --yes
+skills add ./agents/personal-skills/playwright --agent codex --yes
 ```
 
 Commit the catalog and custom source changes together. The verified installer
