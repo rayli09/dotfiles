@@ -21,6 +21,10 @@
 
 - Talk to me ELI5 by default and go deeper if I ask: lead with the plain-language version of an explanation, and expand into detail when asked.
 
+## Browser
+
+- `browse` connects to Chrome on the Mac mini. Use the **Five Til Nine** profile (`chrome-rays-mac-mini-2`, set with `browse set browser chrome-rays-mac-mini-2`) by default; use the **Ray** profile (`chrome-rays-mac-mini`) only when asked.
+
 ## Agent-Ready Project Standard
 
 Set up every new personal repository or development project for effective agent work from the start:
