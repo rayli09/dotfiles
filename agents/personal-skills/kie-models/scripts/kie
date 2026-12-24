@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Run KIE's official CLI, pinned by hash, with the API key read from 1Password.
+set -euo pipefail
+
+sha256=601635e7be904fe71c2d5a9b1c47331ff435ee08722be8660b59e82e4b7951bb
+cli="${XDG_CACHE_HOME:-$HOME/.cache}/kie/kie-cli-$sha256.mjs"
+
+if [[ ! -f "$cli" ]]; then
+  mkdir -p "$(dirname "$cli")"
+  tmp="$(mktemp "$cli.XXXXXX")"
+  trap 'rm -f "$tmp"' EXIT
+  curl -fsSL https://kie.ai/cli/kie-cli.mjs -o "$tmp"
+  if [[ "$(shasum -a 256 "$tmp" | cut -d' ' -f1)" != "$sha256" ]]; then
+    echo "KIE published a different CLI. Review it, then update sha256 in the kie-models skill source." >&2
+    exit 1
+  fi
+  mv "$tmp" "$cli"
+fi
+
+export KIE_MAX_CREDITS="${KIE_MAX_CREDITS:-50}"
+if [[ -n "${KIE_API_KEY:-}" ]]; then
+  exec node "$cli" "$@"
+fi
+export KIE_API_KEY="op://Agents/kie.ai API Key/credential"
+exec op run -- node "$cli" "$@"

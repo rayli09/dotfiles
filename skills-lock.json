@@ -69,6 +69,11 @@
       "skillPath": ".agents/skills/impeccable/SKILL.md",
       "computedHash": "a0f969f6f1c182b91a4cb3b58f625632233e02d9fdc035638ef83ba39aa0d285"
     },
+    "kie-models": {
+      "source": "./agents/personal-skills/kie-models",
+      "sourceType": "local",
+      "computedHash": "13fcf40b8b6905f3609d47012761f44e7c55854705a94a0a3e41dac71981598d"
+    },
     "playwright": {
       "source": "./agents/personal-skills/playwright",
       "sourceType": "local",

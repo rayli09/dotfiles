@@ -3,6 +3,7 @@
 - `public-market-signal-research`: personal workflow for the signals project.
 - `code-review`: customized Matt Pocock skill; removed the obsolete setup-skill dependency.
 - `playwright`: customized OpenAI skill instructions and CLI reference; original helper scripts retained.
+- `kie-models`: KIE model discovery, pricing, and generation through KIE's hash-pinned CLI, with the key read from 1Password.
 - `college-ps`: composed prose-editing methods adapted for undergraduate personal statements, with admissions sources and public essay studies.
 
 The complete selection is recorded in the root `skills-lock.json`. Custom
