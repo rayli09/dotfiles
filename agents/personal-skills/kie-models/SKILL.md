@@ -38,13 +38,19 @@ Generate only what no real photo shows. Agree one ceiling for the whole film, no
 - Fire, smoke, water: `google/gemini-omni-flash-1-2` text to video, 4 s at 1080p (40 credits),
   "locked camera, completely black background". It ignores "already burning in the first frame":
   expect to lose the first second and the edge where the effect piles up.
-- `nano-banana-3` can return a transparent background (`background: transparent`, PNG).
+- Cut-outs: `seedream/5-5-text-to-image` (same price) and `nano-banana-3` both take `background: transparent` with PNG. Ask
+  for "whole, with a wide empty margin"; thin parts keep a pale fringe to darken.
+- Seedream by size: 1K and 1.5K 3.6 credits, 2K 6.3, 3K 14.2. `nano-banana-3`: 1K 4, 2K 6. `recraft/remove-background`: 1.
+- Edits: the result URL of one run can be the input picture of the next, no upload. Nano Banana 3 keeps every edge but
+  changes light timidly; Seedream image-to-image relights boldly and shifts things by a few pixels.
+- Naming an animal draws the animal: for a material say "white fur cloth", not "fur of a moth".
 - Then prepare them as `docs/real-assets.md` in open-captions says.
 
 ## Gotchas
 
 - The price guard counts the model's dearest tier, whatever size you ask for (14.2 for a Seedream
   that costs 6.3). Set `--max-credits` to that tier; read what was spent from `balance`.
+- The log's `creditsConsumed` is the true price of a run. Three or four runs at once are fine; many `list` calls give 429.
 - A refused prompt costs nothing. Do not reword it to get past the filter: draw or find the thing.
 
 - `run` only handles models whose `doc` path is `/api/v1/jobs/createTask`. Chat

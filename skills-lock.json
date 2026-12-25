@@ -72,7 +72,7 @@
     "kie-models": {
       "source": "./agents/personal-skills/kie-models",
       "sourceType": "local",
-      "computedHash": "c295b62fd783a2e2b738aa4cf98fb3971e0b4f2ff99d8ac2d897853eb483f7b3"
+      "computedHash": "3799385162905fd3775e86f2e232228f25f04378d7443b1a93ebdcf95618b2cc"
     },
     "playwright": {
       "source": "./agents/personal-skills/playwright",
