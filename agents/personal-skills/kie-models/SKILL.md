@@ -28,7 +28,24 @@ scripts/kie status <task_id> [--wait 15] [--out ./out.mp4]
 4. `run`, saving with `--out`. Only the first result URL is saved; download the
    others from `urls`. KIE deletes results after 14 days.
 
+## Pictures and clips for a film
+
+Generate only what no real photo shows. Agree one ceiling for the whole film, not one per task.
+
+- Stills: `seedream/5-5-text-to-image` at 2K (about 6 credits) gave photographic metal, light and
+  paper at the first try. Describe a photograph: film stock, one lamp and its side, focus, wear,
+  "no people, no logos, no readable words". Repeat the same film and light words in every prompt.
+- Fire, smoke, water: `google/gemini-omni-flash-1-2` text to video, 4 s at 1080p (40 credits),
+  "locked camera, completely black background". It ignores "already burning in the first frame":
+  expect to lose the first second and the edge where the effect piles up.
+- `nano-banana-3` can return a transparent background (`background: transparent`, PNG).
+- Then prepare them as `docs/real-assets.md` in open-captions says.
+
 ## Gotchas
+
+- The price guard counts the model's dearest tier, whatever size you ask for (14.2 for a Seedream
+  that costs 6.3). Set `--max-credits` to that tier; read what was spent from `balance`.
+- A refused prompt costs nothing. Do not reword it to get past the filter: draw or find the thing.
 
 - `run` only handles models whose `doc` path is `/api/v1/jobs/createTask`. Chat
   models are synchronous and use the path in their own schema.
