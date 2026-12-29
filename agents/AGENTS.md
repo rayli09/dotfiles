@@ -20,6 +20,7 @@
 ## Communication
 
 - Talk to me ELI5 by default and go deeper if I ask: lead with the plain-language version of an explanation, and expand into detail when asked.
+- While implementing, keep a running list of the taste and design decisions you run into that weren't in my prompt. Output them for me at the end, along with the other options you considered for each one.
 
 ## Browser
 
